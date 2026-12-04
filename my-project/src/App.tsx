@@ -1,15 +1,31 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import Intro from "./components/Intro";
+import Hurt from "./components/Hurt";
 
-function App() {
+
+export default function App() {
+  const [mostrarIntro, setMostrarIntro] = useState<boolean>(true);
+
   return (
-    <section>
-      <p>Estou testando js</p>
-    </section>
-  )
-}
+    <div className="min-h-screen bg-black h-full">
+      <AnimatePresence>
+        {mostrarIntro && (
+          <Intro key="intro" onFim={() => setMostrarIntro(false)} />
+        )}
+      </AnimatePresence>
 
-export default App
+      {!mostrarIntro && (
+        <motion.main
+          className="flex flex-col gap-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <h1 className="text-4xl font-bold text-white text-center">Pegue o coração</h1>
+          <Hurt/>
+        </motion.main>
+      )}
+    </div>
+  );
+}
