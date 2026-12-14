@@ -4,7 +4,12 @@ import { motion } from "motion/react";
 const sortear = (min: number, max: number) =>
   Math.random() * (max - min) + min;
 
-export default function Coracao() {
+
+interface CoracaoProps {
+  onClick: () => void;
+}
+
+export default function Coracao({ onClick }: CoracaoProps) {
   const [pos, setPos] = useState({ x: 50, y: 50 });
 
   useEffect(() => {
@@ -19,9 +24,12 @@ export default function Coracao() {
     <motion.img
       src="/lego-coracao.png"
       alt="Coração"
-      className="fixed left-0 top-0 h-20 w-20"
+      className="fixed left-0 top-0 h-20 w-20 cursor-pointer"
       animate={{ x: `${pos.x}vw`, y: `${pos.y}vh` }}
       transition={{ duration: 1, ease: "easeInOut" }}
+      whileHover={{ scale: 1.2 }}
+      whileTap={{ scale: 0.9 }}
+      onClick={onClick}
     />
   );
 }
