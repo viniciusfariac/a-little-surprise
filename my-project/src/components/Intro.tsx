@@ -2,11 +2,11 @@ import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 const frases: ReactNode[] = [
-  <>Oi meu <span className="text-red-500"> amor</span></>,
-  <>Esse site foi feito <span className="text-purple-500">para você</span></>,
-  <>Espero que voce <span className="text-red-500"> ame muito</span> ele</>,
-  <>Igual <span className="text-purple-500">eu te amo muito</span></>,
- <>Boa sorte com o <span className="text-red-500"> coração </span> <img src="../../public/lego-coracao.png" className="w-20 h-20"></img></>,
+  <>Oi meu {" "}<span className="text-red-500">amor</span></>,
+  <>Esse site foi feito{" "}<span className="text-purple-500">para você</span></>,
+  <>Espero que voce{" "}<span className="text-red-500"> ame muito</span>{" "}ele</>,
+  <>Igual{" "}<span className="text-purple-500">eu te amo muito</span></>,
+ <>Boa sorte com o{" "}<span className="text-red-500"> coração </span>{" "}<img src="/lego-coracao.png" className="w-20 h-20"></img></>,
 ];
 
 interface IntroProps {
@@ -37,7 +37,7 @@ export default function Intro({ onFim }: IntroProps) {
       <AnimatePresence mode="wait">
         <motion.h1
           key={indice}
-          className="text-[clamp(1.8rem,5vw,4rem)] font-bold text-white [text-shadow:0_0_20px_rgba(255,255,255,0.5),0_0_40px_rgba(255,255,255,0.25),0_4px_10px_rgba(0,0,0,0.9)] flex"
+          className="text-[clamp(1.8rem,5vw,4rem)] font-bold text-white text-center [text-shadow:0_0_20px_rgba(255,255,255,0.5),0_0_40px_rgba(255,255,255,0.25),0_4px_10px_rgba(0,0,0,0.9)]"
           initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
