@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
 import Intro from "./components/Intro";
-import Hurt from "./components/Hurt";
-
+import GetHurt from "./components/GetHurt";
 
 export default function App() {
   const [mostrarIntro, setMostrarIntro] = useState<boolean>(true);
@@ -16,15 +15,7 @@ export default function App() {
       </AnimatePresence>
 
       {!mostrarIntro && (
-        <motion.main
-          className="flex flex-col gap-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          <h1 className="text-4xl font-bold text-white text-center">Pegue o coração</h1>
-          <Hurt/>
-        </motion.main>
+        <GetHurt />
       )}
     </div>
   );
