@@ -1,16 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-
-const modulos = import.meta.glob("/src/assets/fotos/*.{jpg,jpeg,png,webp}", {
-    eager: true,
-    query: "?url",
-    import: "default",
-});
-const fotos = Object.values(modulos) as string[];
+import { fotos, type Foto } from "../data/fotos";
 
 interface CarrosselProps {
-    onFechar: () => void;
+  onFechar: () => void;
+  onEscolher: (foto: Foto) => void;
 }
+
 
 // direcao: 1 = indo para a próxima, -1 = voltando
 const variantes = {
@@ -25,9 +21,9 @@ const variantes = {
     }),
 };
 
-export default function Carrossel({ onFechar }: CarrosselProps) {
+export default function Carrossel({ onFechar, onEscolher }: CarrosselProps) {
     const [[indice, direcao], setPagina] = useState<[number, number]>([0, 0]);
-    
+
     // passo: +1 avança, -1 volta. O % faz voltar ao início/fim (loop)
     const mudar = useCallback(
         (passo: number) => {
@@ -68,9 +64,10 @@ export default function Carrossel({ onFechar }: CarrosselProps) {
                 <AnimatePresence initial={false} custom={direcao}>
                     <motion.img
                         key={indice}
-                        src={fotos[indice]}
-                        alt={`Foto ${indice + 1}`}
-                        className="absolute inset-0 h-full w-full object-contain"
+                        src={fotos[indice].capa}
+                        alt={fotos[indice].titulo}
+                        className="absolute inset-0 h-full w-full cursor-pointer object-contain"
+                        onTap={() => onEscolher(fotos[indice])}
                         custom={direcao}
                         variants={variantes}
                         initial="entrar"
